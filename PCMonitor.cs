@@ -160,7 +160,7 @@ class Overlay : Form
         menu.MenuItems.Add("-");
         menu.MenuItems.Add("Exit", delegate { Close(); });
         tray.ContextMenu = menu;
-        tray.Icon = SystemIcons.Information;
+        tray.Icon = LoadAppIcon();
         tray.Text = "PC Monitor";
         tray.Visible = true;
 
@@ -247,6 +247,18 @@ class Overlay : Form
         if (Location != want) Location = want;
         double op = docked ? 0.99 : 0.92;
         if (Opacity != op) Opacity = op;
+    }
+
+    // icon.ico is embedded at build time; pick the frame that matches the tray size (DPI aware)
+    static Icon LoadAppIcon()
+    {
+        try
+        {
+            using (Stream st = typeof(Overlay).Assembly.GetManifestResourceStream("PCMonitor.icon.ico"))
+                if (st != null) return new Icon(st, SystemInformation.SmallIconSize);
+        }
+        catch { }
+        return SystemIcons.Information;
     }
 
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
