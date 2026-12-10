@@ -1,0 +1,5 @@
+logs/
+settings.txt
+*.bak
+*.exe
+/*.png
